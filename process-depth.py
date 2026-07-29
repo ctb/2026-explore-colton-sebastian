@@ -33,7 +33,7 @@ def read_depth_txt(filename, *, exclude_ends, run, results_df):
         ['run', 'contig', 'depth_all', 'depth_cov', 'breadth']
     )
 
-    sum_df = sum_df.join(results_df, on='contig', how='left')
+    sum_df = sum_df.join(results_df, on=['contig', 'run'], how='left')
 
     #with pl.Config(tbl_rows=-1):
     #    print(sum_df.head())
@@ -56,8 +56,7 @@ def main():
 
     dflist = []
     for n, run in enumerate(runs):
-        if n and n % 20 == 0 or 1:
-            print('...', n)
+        print('...', n)
 
         f = LOC.format(run=run)
         

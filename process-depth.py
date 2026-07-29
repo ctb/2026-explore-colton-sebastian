@@ -49,7 +49,7 @@ def main():
                    help='save summary to this file')
     args = p.parse_args()
 
-    results_df = pl.read_csv(args.results_csv).select(['contig', 'run', 'diagnosis', 'read_count', 'gene_name']).unique()
+    results_df = pl.read_csv(args.results_csv).select(['contig', 'run', 'diagnosis', 'read_count', 'gene_name', 'organism']).unique()
 
     runs = list(results_df['run'].unique())
     print(f'loaded results info on {len(runs)} accessions')
